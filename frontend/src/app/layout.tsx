@@ -25,11 +25,12 @@ export const metadata: Metadata = {
     default: "LifeLink - Blood Donation & Emergency Assistance",
     template: "%s",
   },
-  description: "Find compatible blood donors nearby and respond to emergency blood requests",
+  description:
+    "Find compatible blood donors nearby and respond to emergency blood requests",
   openGraph: {
     siteName: "LifeLink",
     type: "website",
-    images: [{ url: "/blood-hero.jpg" }],
+    images: [{ url: "/auth-hero.png" }],
   },
 };
 

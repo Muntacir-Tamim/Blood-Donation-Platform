@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  reactCompiler: true,
+  reactCompiler: false,
   output: process.env.VERCEL ? undefined : "standalone",
 
   async rewrites() {

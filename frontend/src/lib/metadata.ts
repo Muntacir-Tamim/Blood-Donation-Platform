@@ -26,13 +26,13 @@ export function createMetadata({
       url: path,
       siteName: SITE.fullName,
       type: "website",
-      images: [{ url: "/blood-hero.jpg", alt: SITE.fullName }],
+      images: [{ url: "/auth-hero.png", alt: SITE.fullName }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/blood-hero.jpg"],
+      images: ["/auth-hero.png"],
     },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
