@@ -1,0 +1,49 @@
+model DonorMatch {
+  id         String      @id @default(uuid())
+  status     MatchStatus @default(NOTIFIED)
+  wave       Int         @default(1)
+  distanceKm Float?
+  score      Float       @default(0)
+
+  notifiedAt  DateTime  @default(now())
+  respondedAt DateTime?
+  expiresAt   DateTime?
+  declineReason String?
+
+  requestId String
+  request   BloodRequest @relation(fields: [requestId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  donorId String
+  donor   Donor  @relation(fields: [donorId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  donation Donation?
+
+  // A donor can be matched to a request only once => no duplicate assignment
+  @@unique([requestId, donorId], name: "uq_match_request_donor")
+  @@index([donorId, status], name: "idx_match_donor_status")
+  @@index([requestId, status], name: "idx_match_request_status")
+  @@map("donor_matches")
+}
+
+model Donation {
+  id          String   @id @default(uuid())
+  units       Int      @default(1)
+  donatedAt   DateTime @default(now())
+  notes       String?
+
+  matchId String     @unique
+  match   DonorMatch @relation(fields: [matchId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  requestId String
+  request   BloodRequest @relation(fields: [requestId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  donorId String
+  donor   Donor  @relation(fields: [donorId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  confirmedById String
+  confirmedBy   User   @relation("DonationConfirmedBy", fields: [confirmedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([donorId, donatedAt], name: "idx_donation_donor_date")
+  @@index([requestId], name: "idx_donation_request")
+  @@map("donations")
+}

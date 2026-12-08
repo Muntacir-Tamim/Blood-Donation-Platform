@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Welcome</title>
+    <style>
+      body { font-family: Arial, sans-serif; background: #f7f7f7; color: #333; }
+      .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+      h2 { color: #b91c1c; }
+      .footer { margin-top: 30px; font-size: 12px; color: #888; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Welcome, <%= name %>!</h2>
+      <p>Your <strong><%= String(role).toLowerCase() %></strong> account on the Blood Donation &amp; Emergency Assistance Platform is ready.</p>
+      <% if (role === "DONOR") { %>
+        <p>Keep your availability and location up to date so we can reach you when someone nearby needs your blood group.</p>
+      <% } else if (role === "HOSPITAL") { %>
+        <p>Your hospital account is pending admin verification. You will be notified once it is approved.</p>
+      <% } else if (role === "PATIENT") { %>
+        <p>You can now create emergency blood requests and track them in real time.</p>
+      <% } else { %>
+        <p>Thank you for volunteering. You can verify requests and coordinate donations.</p>
+      <% } %>
+      <p class="footer">Every donation can save up to three lives.</p>
+    </div>
+  </body>
+</html>

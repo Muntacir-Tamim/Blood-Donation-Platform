@@ -1,0 +1,136 @@
+model Donor {
+  id            String     @id @default(uuid())
+  name          String
+  email         String     @unique
+  contactNumber String?
+  gender        Gender?
+  bloodGroup    BloodGroup?
+  dateOfBirth   DateTime?
+  weightKg      Float?
+  address       String?
+  city          String?
+  area          String?
+  latitude      Float?
+  longitude     Float?
+
+  isAvailable      Boolean   @default(true)
+  lastDonationDate DateTime?
+  totalDonations   Int       @default(0)
+
+  // medical deferral (illness, medication, surgery, ...)
+  hasMedicalDeferral   Boolean   @default(false)
+  medicalDeferralUntil DateTime?
+  medicalNotes         String?
+
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  matches   DonorMatch[]
+  donations Donation[]
+
+  @@index([bloodGroup, isAvailable, city], name: "idx_donor_group_avail_city")
+  @@index([latitude, longitude], name: "idx_donor_geo")
+  @@index([isDeleted], name: "idx_donor_isDeleted")
+  @@map("donors")
+}
+
+model Patient {
+  id            String      @id @default(uuid())
+  name          String
+  email         String      @unique
+  contactNumber String?
+  gender        Gender?
+  bloodGroup    BloodGroup?
+  address       String?
+  city          String?
+  isDeleted     Boolean     @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  requests BloodRequest[]
+
+  @@index([isDeleted], name: "idx_patient_isDeleted")
+  @@map("patients")
+}
+
+model Hospital {
+  id                 String                     @id @default(uuid())
+  name               String
+  email              String                     @unique
+  contactNumber      String?
+  registrationNumber String?
+  address            String?
+  city               String?
+  latitude           Float?
+  longitude          Float?
+  documentUrl        String?
+  documentPublicId   String?
+
+  verificationStatus HospitalVerificationStatus @default(PENDING)
+  rejectionReason    String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  requests BloodRequest[]
+
+  @@index([verificationStatus], name: "idx_hospital_verificationStatus")
+  @@index([city], name: "idx_hospital_city")
+  @@map("hospitals")
+}
+
+model Volunteer {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  contactNumber String?
+  gender        Gender?
+  address       String?
+  city          String?
+  latitude      Float?
+  longitude     Float?
+  bio           String?
+  isAvailable   Boolean   @default(true)
+  isDeleted     Boolean   @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("volunteers")
+}
+
+model Admin {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  contactNumber String?
+  department    String?
+  isDeleted     Boolean   @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("admins")
+}

@@ -1,0 +1,56 @@
+model BloodRequest {
+  id           String             @id @default(uuid())
+  patientName  String
+  bloodGroup   BloodGroup
+  component    BloodComponent     @default(WHOLE_BLOOD)
+  unitsRequired Int
+  unitsFulfilled Int              @default(0)
+  urgency      Urgency            @default(NORMAL)
+  status       BloodRequestStatus @default(PENDING)
+
+  hospitalName  String
+  address       String
+  city          String
+  latitude      Float?
+  longitude     Float?
+  contactNumber String
+  note          String?
+  neededBy      DateTime
+
+  rejectionReason String?
+  verifiedAt      DateTime?
+  fulfilledAt     DateTime?
+  cancelledAt     DateTime?
+
+  // matching state
+  searchRadiusKm Float     @default(5)
+  currentWave    Int       @default(0)
+  lastWaveAt     DateTime?
+
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  createdById String
+  createdBy   User   @relation("RequestCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  verifiedById String?
+  verifiedBy   User?   @relation("RequestVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  patientId String?
+  patient   Patient? @relation(fields: [patientId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  hospitalId String?
+  hospital   Hospital? @relation(fields: [hospitalId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  matches   DonorMatch[]
+  donations Donation[]
+
+  @@index([status, urgency], name: "idx_br_status_urgency")
+  @@index([bloodGroup, status], name: "idx_br_group_status")
+  @@index([city], name: "idx_br_city")
+  @@index([createdById], name: "idx_br_createdBy")
+  @@index([neededBy], name: "idx_br_neededBy")
+  @@map("blood_requests")
+}

@@ -1,0 +1,78 @@
+export type UserRole = "DONOR" | "PATIENT" | "HOSPITAL" | "VOLUNTEER" | "ADMIN";
+export type UserStatus = "ACTIVE" | "BLOCKED" | "DELETED";
+export type AuthProvider = "GOOGLE" | "CREDENTIAL";
+export type Gender = "MALE" | "FEMALE" | "OTHER";
+
+export type BloodGroup =
+  | "A_POSITIVE"
+  | "A_NEGATIVE"
+  | "B_POSITIVE"
+  | "B_NEGATIVE"
+  | "AB_POSITIVE"
+  | "AB_NEGATIVE"
+  | "O_POSITIVE"
+  | "O_NEGATIVE";
+
+export type BloodComponent =
+  | "WHOLE_BLOOD"
+  | "RED_CELLS"
+  | "PLASMA"
+  | "PLATELETS";
+
+export type Urgency = "NORMAL" | "URGENT" | "CRITICAL";
+
+export type BloodRequestStatus =
+  | "PENDING"
+  | "VERIFIED"
+  | "MATCHING"
+  | "FULFILLED"
+  | "REJECTED"
+  | "CANCELLED"
+  | "EXPIRED";
+
+export type MatchStatus =
+  | "NOTIFIED"
+  | "ACCEPTED"
+  | "DECLINED"
+  | "EXPIRED"
+  | "CANCELLED"
+  | "DONATED"
+  | "NO_SHOW";
+
+export type HospitalVerificationStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export type NotificationType =
+  | "BLOOD_REQUEST_CREATED"
+  | "BLOOD_REQUEST_VERIFIED"
+  | "BLOOD_REQUEST_REJECTED"
+  | "BLOOD_REQUEST_CANCELLED"
+  | "BLOOD_REQUEST_EXPIRED"
+  | "BLOOD_REQUEST_FULFILLED"
+  | "DONOR_MATCH_REQUEST"
+  | "DONOR_ACCEPTED"
+  | "DONOR_DECLINED"
+  | "MATCH_CLOSED"
+  | "DONATION_CONFIRMED"
+  | "DONOR_ELIGIBLE_AGAIN"
+  | "HOSPITAL_APPLICATION_SUBMITTED"
+  | "HOSPITAL_APPLICATION_REVIEWED"
+  | "GENERAL";
+
+export type AuditAction =
+  | "BLOOD_REQUEST_CREATED"
+  | "BLOOD_REQUEST_VERIFIED"
+  | "BLOOD_REQUEST_REJECTED"
+  | "BLOOD_REQUEST_CANCELLED"
+  | "BLOOD_REQUEST_EXPIRED"
+  | "MATCHING_WAVE_SENT"
+  | "DONOR_MATCH_ACCEPTED"
+  | "DONOR_MATCH_DECLINED"
+  | "DONATION_CONFIRMED"
+  | "DONOR_AVAILABILITY_CHANGED"
+  | "HOSPITAL_REVIEWED"
+  | "USER_BLOCKED"
+  | "USER_UNBLOCKED"
+  | "USER_DELETED"
+  | "USER_PROFILE_UPDATED";
+
+export type SortOrder = "asc" | "desc";
